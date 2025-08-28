@@ -1,0 +1,214 @@
+﻿@model ITSRegistrationSystem.Models.UserRegistration
+
+@{
+    ViewData["Title"] = "ITS Registration";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>ITS Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+   
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+<style>
+      /* Change background of navbar */
+      .navbar {
+        background-color: #ffeacd !important;
+      }
+      #privacyPanel, .privacy-panel {
+        background-color: #ffeacd !important;
+      }
+    </style>
+    <style>
+        body {
+           background: #FAF3E3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .form-card {
+            background:#ffeacd;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            padding: 2rem;
+            max-width: 650px;
+            margin: 3rem auto;
+            border: 1px solid black;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-header img {
+            max-width: 120px;
+            margin-bottom: 10px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #3a3c3c;
+        }
+
+        .btn-custom {
+            background: linear-gradient(135deg, #437a32, #72823c);
+            border: none;
+            color: white;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 6px 15px rgba(105, 130, 52, 0.5);
+            transition: background 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            background: linear-gradient(135deg, #5da64e, #9ab34b);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <div class="form-header">
+            
+            <img src="@Url.Content("~/images/miqaat logo.png")" alt="Miqaat Logo" />
+            <h3 class="text-success fw-bold">Miqaat Registration</h3>
+        </div>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-success">@ViewBag.Message</div>
+        }
+
+        <form asp-action="Index" method="post" novalidate>
+            <!-- ITS ID -->
+            <div class="mb-4">
+                <label asp-for="ITSID" class="form-label">ITS ID *</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                    <input asp-for="ITSID" class="form-control" maxlength="8" placeholder="Enter 8-digit ITS ID" />
+                </div>
+                <span asp-validation-for="ITSID" class="text-danger"></span>
+            </div>
+
+            <!-- Name code -->
+            <div class="mb-4">
+                <label asp-for="Name" class="form-label">Full Name *</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input asp-for="Name" class="form-control" maxlength="75" placeholder="Enter your name" />
+                </div>
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <!-- Age and Gender code-->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label asp-for="Age" class="form-label">Age *</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-birthday-cake"></i></span>
+                        <input asp-for="Age" type="number" class="form-control" placeholder="Age" />
+                    </div>
+                    <span asp-validation-for="Age" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Gender" class="form-label">Gender *</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-venus-mars"></i></span>
+                        <select asp-for="Gender" class="form-control" id="genderSelect">
+                            <option value="">Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                    </div>
+                    <span asp-validation-for="Gender" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- Marital Status code -->
+            <div class="mb-4">
+                <label asp-for="MaritalStatus" class="form-label">Marital Status *</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-heart"></i></span>
+                    <select asp-for="MaritalStatus" class="form-control" id="maritalStatusSelect">
+                        <option value="">Select Marital Status</option>
+                        
+                    </select>
+                </div>
+                <span asp-validation-for="MaritalStatus" class="text-danger"></span>
+            </div>
+
+            <!-- Mobile number code -->
+            <div class="mb-4">
+                <label asp-for="Mobile" class="form-label">Mobile Number *</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-mobile-alt"></i></span>
+                    <input asp-for="Mobile" class="form-control" placeholder="+919800000010" />
+                </div>
+                <span asp-validation-for="Mobile" class="text-danger"></span>
+            </div>
+
+            <!-- EmailId code-->
+            <div class="mb-4">
+                <label asp-for="Email" class="form-label">Email *</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                    <input asp-for="Email" class="form-control" type="email" placeholder="example@mail.com" />
+                </div>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <!-- Address code -->
+            <div class="mb-4">
+                <label asp-for="Address" class="form-label">Address *</label>
+                <textarea asp-for="Address" class="form-control" rows="3" placeholder="Enter full address"></textarea>
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-custom w-100">Submit Registration</button>
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            function updateMaritalOptions() {
+                let age = parseInt($("input[name='Age']").val());
+                let gender = $("#genderSelect").val();
+
+                // Clear current options except placeholder
+                let $marital = $("#maritalStatusSelect");
+                $marital.empty().append('<option value="">Select Marital Status</option>');
+
+                if (!age || !gender) return;
+
+                // Always single
+                $marital.append('<option value="Single">Single</option>');
+
+                if ((gender === "Male" && age >= 16 && age <= 35) || (gender === "Female" && age >= 15 && age <= 35)) {
+                    $marital.append('<option value="Engaged">Engaged</option>');
+                }
+
+                if ((gender === "Male" && age >= 21) || (gender === "Female" && age >= 18)) {
+                    $marital.append('<option value="Married">Married</option>');
+                    $marital.append('<option value="Divorced">Divorced</option>');
+                    $marital.append('<option value="Widowed">Widowed</option>');
+                }
+            }
+
+            $("input[name='Age'], #genderSelect").on("change keyup", updateMaritalOptions);
+
+            // Initialize marital status options on page load
+            updateMaritalOptions();
+        });
+    </script>
+</body>
+</html>
